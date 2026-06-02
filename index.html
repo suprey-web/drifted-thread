@@ -69,27 +69,16 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(9,9,9,.96);
 .sec-title{font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:2px;margin-bottom:36px;color:var(--fg)}
 .divider{height:1px;background:var(--border)}
 
-/* ── CATEGORY GRID ── */
-.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.cat-card{position:relative;aspect-ratio:4/3;overflow:hidden;cursor:pointer}
-.cat-bg{width:100%;height:100%;background:var(--bg3);display:flex;align-items:center;justify-content:center;transition:transform .55s cubic-bezier(.25,.46,.45,.94)}
-.cat-card:hover .cat-bg{transform:scale(1.08)}
-.cat-icon{font-size:58px;opacity:.15;user-select:none}
-.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,transparent 55%);pointer-events:none}
-.cat-text{position:absolute;bottom:20px;left:20px}
-.cat-name{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:#fff}
-.cat-count{font-size:10px;color:rgba(255,255,255,.5);letter-spacing:1px;margin-top:2px}
-
 /* ── PRODUCT GRID ── */
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--border)}
-.pcard{cursor:pointer;background:var(--bg);transition:background .2s;position:relative;overflow:hidden}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding:4px}
+.pcard{cursor:pointer;background:var(--bg);transition:background .2s;position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--border)}
 .pcard:hover{background:var(--bg2)}
-.pcard-img{aspect-ratio:3/4;background:var(--bg3);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
-.pcard-icon{font-size:68px;opacity:.17;transition:transform .55s cubic-bezier(.25,.46,.45,.94),opacity .3s;user-select:none}
-.pcard:hover .pcard-icon{transform:scale(1.13);opacity:.27}
+.pcard-img{aspect-ratio:3/4;background:var(--bg3);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border-radius:12px 12px 0 0}
+.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.25,.46,.45,.94);display:block}
+.pcard:hover .pcard-img img{transform:scale(1.08)}
 .pcard-overlay{position:absolute;inset:0;background:transparent;transition:background .3s;pointer-events:none}
 .pcard:hover .pcard-overlay{background:rgba(0,0,0,.08)}
-.pcard-badge{position:absolute;top:10px;left:10px;background:var(--accent);color:#000;font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:1px}
+.pcard-badge{position:absolute;top:10px;left:10px;background:var(--accent);color:#000;font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:8px}
 .pcard-quick{position:absolute;bottom:0;left:0;right:0;background:rgba(9,9,9,.9);color:var(--fg);border:none;font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;padding:13px;cursor:pointer;transform:translateY(100%);transition:transform .32s cubic-bezier(.25,.46,.45,.94)}
 .pcard:hover .pcard-quick{transform:translateY(0)}
 .pcard-info{padding:14px 16px 18px}
@@ -109,7 +98,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(9,9,9,.96);
 /* ── PRODUCT DETAIL ── */
 .pd-wrap{display:flex;min-height:calc(100vh - 62px);align-items:start}
 .pd-gallery{flex:0 0 54%;position:sticky;top:62px;height:calc(100vh - 62px);background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid var(--border)}
-.pd-gallery-icon{font-size:170px;opacity:.18;user-select:none;margin-bottom:28px}
+.pd-gallery img{max-width:55%;max-height:50%;object-fit:contain;margin-bottom:28px;border-radius:8px}
 .pd-thumbs{display:flex;gap:8px}
 .pd-thumb{width:54px;height:66px;background:var(--bg3);border:1px solid var(--border);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:20px;opacity:.28;cursor:pointer;transition:all .2s}
 .pd-thumb.on,.pd-thumb:hover{border-color:var(--accent);opacity:.65}
@@ -217,45 +206,45 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:56px 40p
 <div id="app"></div>
 <script>
 const P=[
-  {id:1,name:'Void Oversized Tee',cat:'T-Shirts',price:89,aed:327,badge:'New',icon:'👕',
+  {id:1,name:'Void Oversized Tee',cat:'T-Shirts',price:89,aed:327,badge:'New',img:'images/tshirt.png',
    desc:'Our signature oversized silhouette in heavyweight 300gsm cotton. Drop shoulder construction with raw hem detailing. A canvas for the understated.',
    sizes:['XS','S','M','L','XL','XXL'],
-   specs:{Material:'300gsm Cotton',Fit:'Oversized',Origin:'Portugal',Care:'Cold wash, no tumble dry'},
+   specs:{Material:'300gsm Cotton',Fit:'Oversized',Origin:'Nepal',Care:'Cold wash, no tumble dry'},
    related:[6,2,3]},
-  {id:2,name:'Drift Cargo Pants',cat:'Bottoms',price:159,aed:584,badge:'',icon:'👖',
+  {id:2,name:'Drift Cargo Pants',cat:'Bottoms',price:159,aed:584,badge:'',img:'images/pants.png',
    desc:'Relaxed utility cargo with zip-close side pockets and adjustable ankle cinches. Built for the in-between seasons.',
    sizes:['XS','S','M','L','XL'],
-   specs:{Material:'95% Cotton 5% Elastane',Fit:'Relaxed',Origin:'Turkey',Care:'Cold wash'},
+   specs:{Material:'95% Cotton 5% Elastane',Fit:'Relaxed',Origin:'Nepal',Care:'Cold wash'},
    related:[1,3,7]},
-  {id:3,name:'Ghost Hoodie',cat:'Hoodies',price:145,aed:532,badge:'Hot',icon:'🧥',
+  {id:3,name:'Ghost Hoodie',cat:'Hoodies',price:145,aed:532,badge:'Hot',img:'images/hoodie.png',
    desc:'Premium fleece-lined pullover with kangaroo pocket and tonal embroidery. The kind you never want to take off.',
    sizes:['S','M','L','XL','XXL'],
-   specs:{Material:'380gsm Fleece Cotton',Fit:'Regular',Origin:'Portugal',Care:'Gentle wash'},
+   specs:{Material:'380gsm Fleece Cotton',Fit:'Regular',Origin:'Nepal',Care:'Gentle wash'},
    related:[1,2,7]},
-  {id:4,name:'Fade Quarter Zip',cat:'Hoodies',price:129,aed:474,badge:'',icon:'🧶',
+  {id:4,name:'Fade Quarter Zip',cat:'Hoodies',price:129,aed:474,badge:'',img:'images/quarterzip.png',
    desc:'Soft-knit quarter zip with brushed interior. Tonal brass zip pull. Unisex fit, wears clean over any base layer.',
    sizes:['XS','S','M','L','XL'],
-   specs:{Material:'260gsm Brushed Knit',Fit:'Unisex',Origin:'Portugal',Care:'Hand wash'},
+   specs:{Material:'260gsm Brushed Knit',Fit:'Unisex',Origin:'Nepal',Care:'Hand wash'},
    related:[6,5,7]},
-  {id:5,name:'Ash Shorts',cat:'Bottoms',price:79,aed:290,badge:'',icon:'🩲',
+  {id:5,name:'Ash Shorts',cat:'Bottoms',price:79,aed:290,badge:'',img:'images/shorts.png',
    desc:'Lightweight training short with elastic waistband and reflective side seam. Two deep side pockets.',
    sizes:['XS','S','M','L','XL'],
-   specs:{Material:'200gsm Ripstop',Fit:'Relaxed',Origin:'Bangladesh',Care:'Machine wash'},
+   specs:{Material:'200gsm Ripstop',Fit:'Relaxed',Origin:'Nepal',Care:'Machine wash'},
    related:[1,6,7]},
-  {id:6,name:'Mirage Long Sleeve',cat:'T-Shirts',price:99,aed:363,badge:'New',icon:'👔',
+  {id:6,name:'Mirage Long Sleeve',cat:'T-Shirts',price:99,aed:363,badge:'New',img:'images/longsleeve.png',
    desc:'Extended length long sleeve with split hem and ribbed cuffs. Lightweight and breathable for layering.',
    sizes:['XS','S','M','L','XL','XXL'],
-   specs:{Material:'220gsm Cotton Modal',Fit:'Long',Origin:'Portugal',Care:'Cold wash'},
+   specs:{Material:'220gsm Cotton Modal',Fit:'Long',Origin:'Nepal',Care:'Cold wash'},
    related:[2,8,7]},
-  {id:7,name:'Drift Bucket Hat',cat:'Accessories',price:55,aed:202,badge:'',icon:'🎩',
+  {id:7,name:'Drift Bucket Hat',cat:'Accessories',price:55,aed:202,badge:'',img:'images/hat.png',
    desc:'Unstructured 6-panel bucket hat with embroidered logo and adjustable chin cord. Daily carry.',
    sizes:['One Size'],
-   specs:{Material:'100% Cotton Canvas',Fit:'Adjustable',Origin:'China',Care:'Spot clean'},
+   specs:{Material:'100% Cotton Canvas',Fit:'Adjustable',Origin:'Nepal',Care:'Spot clean'},
    related:[1,3,2]},
-  {id:8,name:'Concrete Crewneck',cat:'Hoodies',price:135,aed:496,badge:'',icon:'🧥',
+  {id:8,name:'Concrete Crewneck',cat:'Hoodies',price:135,aed:496,badge:'',img:'images/crewneck.png',
    desc:'Heavyweight crewneck with puff print wordmark on chest. Minimal and loud at once.',
    sizes:['S','M','L','XL','XXL'],
-   specs:{Material:'350gsm Cotton',Fit:'Regular',Origin:'Portugal',Care:'Cold wash'},
+   specs:{Material:'350gsm Cotton',Fit:'Regular',Origin:'Nepal',Care:'Cold wash'},
    related:[1,2,7]},
 ];
 
@@ -272,6 +261,7 @@ try{cart=JSON.parse(localStorage.getItem('dt5')||'[]')}catch(e){}
 const saveCart=()=>{try{localStorage.setItem('dt5',JSON.stringify(cart))}catch(e){}};
 const cartQty=()=>cart.reduce((a,i)=>a+i.qty,0);
 const cartTotal=()=>cart.reduce((a,i)=>a+i.aed*i.qty,0);
+const pImage=(pid)=>{const p=P.find(x=>x.id===pid);return p?p.img:''};
 
 function toast(msg){
   const t=document.getElementById('toast');if(!t)return;
@@ -282,7 +272,7 @@ function toast(msg){
 function addCart(pid,sz){
   const p=P.find(x=>x.id===pid);if(!p)return;
   const key=`${pid}-${sz}`;const ex=cart.find(i=>i.key===key);
-  if(ex)ex.qty++;else cart.push({key,id:p.id,name:p.name,aed:p.aed,size:sz,icon:p.icon,qty:1});
+  if(ex)ex.qty++;else cart.push({key,id:p.id,name:p.name,aed:p.aed,size:sz,img:p.img,qty:1});
   saveCart();render();toast(`${p.name} — added to bag`);
 }
 function delCart(key){cart=cart.filter(i=>i.key!==key);saveCart();render()}
@@ -327,7 +317,7 @@ function rNav(){
 function rCard(p){
   return`<div class="pcard" onclick="openP(${p.id})">
     <div class="pcard-img">
-      <div class="pcard-icon">${p.icon}</div>
+      <img src="${p.img}" alt="${p.name}" loading="lazy"/>
       <div class="pcard-overlay"></div>
       ${p.badge?`<div class="pcard-badge">${p.badge}</div>`:''}
       <button class="pcard-quick" onclick="event.stopPropagation();openP(${p.id})">Quick View</button>
@@ -335,7 +325,7 @@ function rCard(p){
     <div class="pcard-info">
       <div class="pcard-name">${p.name}</div>
       <div class="pcard-cat">${p.cat}</div>
-      <div class="pcard-price">AED ${p.aed}</div>
+      <div class="pcard-price">RS ${p.aed}</div>
     </div>
   </div>`;
 }
@@ -345,7 +335,7 @@ function rHome(){
     <div class="hero">
       <div class="hero-grid"></div><div class="hero-vignette"></div>
       <div class="hero-content">
-        <span class="hero-eyebrow">— Dubai Streetwear —</span>
+        <span class="hero-eyebrow">— Premium Streetwear —</span>
         <h1 class="hero-title">DRIFTED<span>THREADS</span></h1>
         <p class="hero-sub">Minimal cuts. Heavy weight.<br>Worn by those who move different.</p>
         <div class="hero-cta"><button class="btn-primary" onclick="goShop('All')">Shop Now</button></div>
@@ -356,13 +346,11 @@ function rHome(){
     <div class="section">
       <div class="eyebrow">Browse by category</div>
       <div class="sec-title">Shop the Collection</div>
-      <div class="cat-grid">
-        ${[{l:'Hoodies',n:3,i:'🧥'},{l:'T-Shirts',n:3,i:'👕'},{l:'Bottoms',n:2,i:'👖'}].map(c=>`
-          <div class="cat-card" onclick="goShop('${c.l}')">
-            <div class="cat-bg"><div class="cat-icon">${c.i}</div></div>
-            <div class="cat-overlay"></div>
-            <div class="cat-text"><div class="cat-name">${c.l}</div><div class="cat-count">${c.n} pieces</div></div>
-          </div>`).join('')}
+      <div class="pgrid" style="grid-template-columns:repeat(3,1fr)">
+        ${[P[2],P[0],P[1]].map(rCard).join('')}
+      </div>
+      <div style="display:flex;gap:8px;margin-top:28px;flex-wrap:wrap">
+        ${CATS.filter(c=>c!=='All').map(c=>`<button class="fpill" onclick="goShop('${c}')">Shop ${c} →</button>`).join('')}
       </div>
     </div>
     <div class="divider"></div>
@@ -397,8 +385,8 @@ function rProduct(){
   return`<div class="page">
     <div class="pd-wrap">
       <div class="pd-gallery">
-        <div class="pd-gallery-icon">${p.icon}</div>
-        <div class="pd-thumbs">${[0,1,2].map(i=>`<div class="pd-thumb ${i===0?'on':''}">${p.icon}</div>`).join('')}</div>
+        <img src="${p.img}" alt="${p.name}" style="max-width:55%;max-height:50%;object-fit:contain;margin-bottom:28px;border-radius:8px"/>
+        <div class="pd-thumbs">${[0,1,2].map(i=>`<div class="pd-thumb ${i===0?'on':''}" style="overflow:hidden;padding:0"><img src="${p.img}" style="width:100%;height:100%;object-fit:cover"/></div>`).join('')}</div>
       </div>
       <div class="pd-info">
         <div class="pd-crumb">
@@ -408,7 +396,7 @@ function rProduct(){
         </div>
         <div class="pd-brand">Drifted Threads</div>
         <h1 class="pd-name">${p.name}</h1>
-        <div class="pd-prices"><span class="pd-aed">AED ${p.aed}</span><span class="pd-usd">USD ${p.price}</span></div>
+        <div class="pd-prices"><span class="pd-aed">RS ${p.aed}</span><span class="pd-usd">USD ${p.price}</span></div>
         <p class="pd-desc">${p.desc}</p>
         <div class="size-row">
           <span class="size-lbl">Select size</span>
@@ -425,7 +413,7 @@ function rProduct(){
         </div>`:''}
         <div class="pd-cta">
           <button class="pd-add" ${!selSz?'disabled':''} onclick="addCart(${p.id},'${selSz}')">
-            ${selSz?`Add to Bag — AED ${p.aed}`:'Select a Size First'}
+            ${selSz?`Add to Bag — RS ${p.aed}`:'Select a Size First'}
           </button>
           <button class="pd-wish" title="Wishlist">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
@@ -454,7 +442,7 @@ function rCart(){
       ${qty===0?`<div class="cart-empty"><div class="cart-empty-icon">🛍</div><p>Your bag is empty</p><button class="btn-primary" onclick="goShop('All')">Continue Shopping</button></div>`:`
       <div class="cart-layout">
         <div>${cart.map(it=>`<div class="cart-item">
-          <div class="ci-img">${P.find(p=>p.id===it.id)?.icon||'👕'}</div>
+          <div class="ci-img" style="overflow:hidden;padding:0"><img src="${it.img||pImage(it.id)}" style="width:100%;height:100%;object-fit:cover"/></div>
           <div>
             <div class="ci-name">${it.name}</div>
             <div class="ci-meta">Size: ${it.size}</div>
@@ -465,14 +453,14 @@ function rCart(){
             </div>
             <button class="ci-del" onclick="delCart('${it.key}')">Remove</button>
           </div>
-          <div class="ci-price">AED ${it.aed*it.qty}</div>
+          <div class="ci-price">RS ${it.aed*it.qty}</div>
         </div>`).join('')}</div>
         <div class="order-box">
           <h2 class="ob-title">Summary</h2>
-          <div class="ob-row"><span>Subtotal (${qty} items)</span><span style="font-family:'DM Mono',monospace;color:var(--fg)">AED ${total}</span></div>
+          <div class="ob-row"><span>Subtotal (${qty} items)</span><span style="font-family:'DM Mono',monospace;color:var(--fg)">RS ${total}</span></div>
           <div class="ob-row"><span>Shipping</span><span style="color:var(--accent)">Free</span></div>
           <div class="ob-row"><span>Discount</span><span>—</span></div>
-          <div class="ob-total"><span>Total</span><span>AED ${total}</span></div>
+          <div class="ob-total"><span>Total</span><span>RS ${total}</span></div>
           <div class="promo-row"><input class="promo-in" placeholder="Promo code"/><button class="promo-go">Apply</button></div>
           <button class="checkout-btn" onclick="toast('Checkout coming soon!')">Proceed to Checkout →</button>
         </div>
@@ -486,7 +474,7 @@ function rAbout(){
   return`<div class="page">
     <div style="padding:80px 40px;border-bottom:1px solid var(--border)">
       <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,8vw,96px);line-height:.92;letter-spacing:3px;margin-bottom:32px;color:var(--fg)">MADE FOR<br>THOSE WHO<br>DRIFT.</h1>
-      <p style="max-width:560px;font-size:14px;color:var(--fg2);line-height:1.9;font-weight:300">Drifted Threads was born in Dubai, built for everywhere. We create minimal, heavyweight pieces for people who don't follow — they drift. No noise. Just quality cuts, premium fabrics, and a philosophy rooted in quiet confidence.</p>
+      <p style="max-width:560px;font-size:14px;color:var(--fg2);line-height:1.9;font-weight:300">Drifted Threads was born in Nepal, built for everywhere. We create minimal, heavyweight pieces for people who don't follow — they drift. No noise. Just quality cuts, premium fabrics, and a philosophy rooted in quiet confidence.</p>
       <div style="margin-top:36px"><button class="btn-primary" onclick="goShop('All')">Shop the Collection</button></div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border)">
@@ -499,7 +487,7 @@ function rAbout(){
     <div class="section">
       <div class="eyebrow">What we stand for</div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border)">
-        ${[{t:'Quality over everything',b:'Every piece is 250gsm minimum, mostly 300gsm+. We refuse to compromise on feel.'},{t:'Minimal by design',b:'No logos for logos sake. No hype drops. Clean pieces that earn their place in your wardrobe.'},{t:'Built in Dubai',b:'Born from the intersection of desert heat and global street culture. Made for the city and beyond.'}].map((v,i)=>`
+        ${[{t:'Quality over everything',b:'Every piece is 250gsm minimum, mostly 300gsm+. We refuse to compromise on feel.'},{t:'Minimal by design',b:'No logos for logos sake. No hype drops. Clean pieces that earn their place in your wardrobe.'},{t:'Built in Nepal',b:'Born from the Himalayas and shaped by global street culture. Made for the mountains, the city, and everywhere in between.'}].map((v,i)=>`
         <div style="padding:36px;${i<2?'border-right:1px solid var(--border)':''}">
           <h3 style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:10px;color:var(--fg)">${v.t}</h3>
           <p style="font-size:12px;color:var(--fg2);line-height:1.85;font-weight:300">${v.b}</p>
@@ -513,12 +501,12 @@ function rAbout(){
 function rFooter(){
   return`<footer>
     <div class="ft-grid">
-      <div><div class="ft-logo">DRIFTED <span>THREADS</span></div><p class="ft-tag">Premium streetwear born in Dubai. Built for those who move on their own terms.</p></div>
+      <div><div class="ft-logo">DRIFTED <span>THREADS</span></div><p class="ft-tag">Premium streetwear born in Nepal. Built for those who move on their own terms.</p></div>
       <div class="ft-col"><div class="ft-col-title">Shop</div><a onclick="goShop('All')">All Products</a><a onclick="goShop('Hoodies')">Hoodies</a><a onclick="goShop('T-Shirts')">T-Shirts</a><a onclick="goShop('Bottoms')">Bottoms</a></div>
       <div class="ft-col"><div class="ft-col-title">Info</div><a onclick="go('about')">About Us</a><a>Shipping & Returns</a><a>Size Guide</a><a>Contact</a></div>
       <div class="ft-col"><div class="ft-col-title">Follow</div><a href="https://www.instagram.com/drifted_threads_" target="_blank">Instagram</a><a>TikTok</a><a>Pinterest</a></div>
     </div>
-    <div class="ft-bottom"><span class="ft-copy">© 2025 Drifted Threads. All rights reserved.</span><span class="ft-copy">Dubai, UAE</span></div>
+    <div class="ft-bottom"><span class="ft-copy">© 2025 Drifted Threads. All rights reserved.</span><span class="ft-copy">Kathmandu, Nepal</span></div>
   </footer>`;
 }
 
