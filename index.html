@@ -1,325 +1,1480 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#090909;--bg2:#111;--bg3:#1a1a1a;--bg4:#222;
-  --fg:#f0ebe3;--fg2:#b8b4ad;--fg3:#6b6864;
-  --accent:#c9a84c;--border:#1e1e1e;--border2:#2e2e2e;--red:#e05252;
-}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;overflow-x:hidden}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --bg: #090909;
+        --bg2: #111;
+        --bg3: #1a1a1a;
+        --bg4: #222;
+        --fg: #f0ebe3;
+        --fg2: #b8b4ad;
+        --fg3: #6b6864;
+        --accent: #c9a84c;
+        --border: #1e1e1e;
+        --border2: #2e2e2e;
+        --red: #e05252;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
 
-/* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(9,9,9,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);height:62px;display:flex;align-items:center;padding:0 40px}
-.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:3px;cursor:pointer;color:var(--fg);user-select:none;flex:0 0 auto}
-.nav-logo span{color:var(--accent)}
-.nav-links{display:flex;gap:2px;margin-left:40px;flex:1;align-items:center;height:100%}
-.nav-link{background:none;border:none;color:var(--fg3);font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;padding:7px 14px;border-radius:3px;transition:all .2s;line-height:1}
-.nav-link:hover,.nav-link.active{color:var(--fg);background:var(--bg3)}
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: rgba(9, 9, 9, 0.96);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+        height: 62px;
+        display: flex;
+        align-items: center;
+        padding: 0 40px;
+      }
+      .nav-logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 24px;
+        letter-spacing: 3px;
+        cursor: pointer;
+        color: var(--fg);
+        user-select: none;
+        flex: 0 0 auto;
+      }
+      .nav-logo span {
+        color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 2px;
+        margin-left: 40px;
+        flex: 1;
+        align-items: center;
+        height: 100%;
+      }
+      .nav-link {
+        background: none;
+        border: none;
+        color: var(--fg3);
+        font-family: "DM Sans", sans-serif;
+        font-size: 12px;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        padding: 7px 14px;
+        border-radius: 3px;
+        transition: all 0.2s;
+        line-height: 1;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--fg);
+        background: var(--bg3);
+      }
 
-/* Dropdown */
-.nav-shop-wrap{position:relative;height:100%;display:flex;align-items:center}
-.nav-shop-wrap::after{content:'';position:absolute;top:100%;left:0;right:0;height:12px}
-.nav-dd{position:absolute;top:calc(100% + 4px);left:-4px;background:var(--bg2);border:1px solid var(--border2);min-width:200px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s;z-index:500;padding:6px 0;pointer-events:none}
-.nav-dd::before{content:'';position:absolute;top:-5px;left:20px;width:8px;height:8px;background:var(--bg2);border-left:1px solid var(--border2);border-top:1px solid var(--border2);transform:rotate(45deg)}
-.nav-shop-wrap:hover .nav-dd{opacity:1;visibility:visible;transform:translateY(0);pointer-events:all}
-.nav-dd-label{display:block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--fg3);padding:8px 18px 6px}
-.nav-dd-divider{height:1px;background:var(--border2);margin:4px 0}
-.nav-dd-item{display:block;width:100%;background:none;border:none;border-bottom:1px solid var(--border);color:var(--fg2);font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:11px 18px;text-align:left;cursor:pointer;transition:all .15s}
-.nav-dd-item:last-child{border-bottom:none}
-.nav-dd-item:hover{background:var(--bg3);color:var(--fg);padding-left:24px}
+      /* Dropdown */
+      .nav-shop-wrap {
+        position: relative;
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+      .nav-shop-wrap::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        height: 12px;
+      }
+      .nav-dd {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        background: var(--bg2);
+        border: 1px solid var(--border2);
+        border-radius: 10px;
+        min-width: 160px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-6px);
+        transition:
+          opacity 0.2s,
+          transform 0.2s,
+          visibility 0.2s;
+        z-index: 500;
+        padding: 6px;
+        pointer-events: none;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      }
+      .nav-shop-wrap:hover .nav-dd {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: all;
+      }
+      .nav-dd-item {
+        display: block;
+        width: 100%;
+        background: none;
+        border: none;
+        color: var(--fg2);
+        font-family: "DM Sans", sans-serif;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        padding: 9px 14px;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.15s;
+        border-radius: 6px;
+        margin-bottom: 1px;
+      }
+      .nav-dd-item:last-child {
+        margin-bottom: 0;
+      }
+      .nav-dd-item:hover {
+        background: var(--bg3);
+        color: var(--fg);
+      }
 
-.nav-right{display:flex;gap:8px;align-items:center}
-.cart-btn{background:var(--fg);border:none;color:#000;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;padding:8px 20px;border-radius:1px;display:flex;align-items:center;gap:8px;transition:all .2s}
-.cart-btn:hover{background:var(--accent)}
-.cart-count{background:#000;color:var(--fg);border-radius:50%;width:17px;height:17px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600}
+      .nav-right {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .cart-btn {
+        background: var(--fg);
+        border: none;
+        color: #000;
+        font-family: "DM Sans", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        cursor: pointer;
+        padding: 8px 20px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+      }
+      .cart-btn:hover {
+        background: var(--accent);
+      }
+      .cart-count {
+        background: #000;
+        color: var(--fg);
+        border-radius: 50%;
+        width: 17px;
+        height: 17px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        font-weight: 600;
+      }
 
-/* ── PAGE ── */
-.page{padding-top:62px;min-height:100vh}
+      /* ── PAGE ── */
+      .page {
+        padding-top: 62px;
+        min-height: 100vh;
+      }
 
-/* ── HERO ── */
-.hero{height:calc(100vh - 62px);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;opacity:.55}
-.hero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 25%,var(--bg) 82%)}
-.hero-content{position:relative;z-index:2;text-align:center;padding:0 20px}
-.hero-eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--accent);margin-bottom:24px;display:block}
-.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,14vw,180px);line-height:.85;letter-spacing:6px;color:var(--fg)}
-.hero-title span{color:var(--accent);display:block}
-.hero-sub{font-size:15px;color:var(--fg2);margin-top:26px;line-height:1.8;max-width:360px;margin-left:auto;margin-right:auto;font-weight:300;font-style:italic}
-.hero-cta{margin-top:44px}
-.btn-primary{background:var(--fg);color:#000;border:none;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:15px 48px;cursor:pointer;border-radius:1px;transition:all .25s}
-.btn-primary:hover{background:var(--accent);color:#000}
-.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--fg3);display:flex;flex-direction:column;align-items:center;gap:8px}
-.scroll-bar{width:1px;height:40px;background:linear-gradient(to bottom,var(--fg3),transparent)}
+      /* ── HERO ── */
+      .hero {
+        height: calc(100vh - 62px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(var(--border) 1px, transparent 1px),
+          linear-gradient(90deg, var(--border) 1px, transparent 1px);
+        background-size: 80px 80px;
+        opacity: 0.55;
+      }
+      .hero-vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 25%,
+          var(--bg) 82%
+        );
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 0 20px;
+      }
+      .hero-eyebrow {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 24px;
+        display: block;
+      }
+      .hero-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(80px, 14vw, 180px);
+        line-height: 0.85;
+        letter-spacing: 6px;
+        color: var(--fg);
+      }
+      .hero-title span {
+        color: var(--accent);
+        display: block;
+      }
+      .hero-sub {
+        font-size: 15px;
+        color: var(--fg2);
+        margin-top: 26px;
+        line-height: 1.8;
+        max-width: 360px;
+        margin-left: auto;
+        margin-right: auto;
+        font-weight: 300;
+        font-style: italic;
+      }
+      .hero-cta {
+        margin-top: 44px;
+      }
+      .btn-primary {
+        background: var(--fg);
+        color: #000;
+        border: none;
+        font-family: "DM Sans", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        padding: 15px 48px;
+        cursor: pointer;
+        border-radius: 20px;
+        transition: all 0.25s;
+      }
+      .btn-primary:hover {
+        background: var(--accent);
+        color: #000;
+      }
+      .hero-scroll {
+        position: absolute;
+        bottom: 32px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--fg3);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .scroll-bar {
+        width: 1px;
+        height: 40px;
+        background: linear-gradient(to bottom, var(--fg3), transparent);
+      }
 
-/* ── MARQUEE ── */
-.marquee-wrap{overflow:hidden;background:var(--accent);padding:11px 0}
-.marquee-track{display:flex;white-space:nowrap;animation:marquee 22s linear infinite}
-.m-item{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:4px;color:#000;padding:0 36px;opacity:.85}
-@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+      /* ── MARQUEE ── */
+      .marquee-wrap {
+        overflow: hidden;
+        background: var(--accent);
+        padding: 11px 0;
+      }
+      .marquee-track {
+        display: flex;
+        white-space: nowrap;
+        animation: marquee 22s linear infinite;
+      }
+      .m-item {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 15px;
+        letter-spacing: 4px;
+        color: #000;
+        padding: 0 36px;
+        opacity: 0.85;
+      }
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
 
-/* ── SECTIONS ── */
-.section{padding:72px 40px}
-.eyebrow{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-.sec-title{font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:2px;margin-bottom:36px;color:var(--fg)}
-.divider{height:1px;background:var(--border)}
+      /* ── SECTIONS ── */
+      .section {
+        padding: 72px 40px;
+      }
+      .eyebrow {
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+      .sec-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 44px;
+        letter-spacing: 2px;
+        margin-bottom: 36px;
+        color: var(--fg);
+      }
+      .divider {
+        height: 1px;
+        background: var(--border);
+      }
 
-/* ── PRODUCT GRID ── */
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding:4px}
-.pcard{cursor:pointer;background:var(--bg);transition:background .2s;position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--border)}
-.pcard:hover{background:var(--bg2)}
-.pcard-img{aspect-ratio:3/4;background:var(--bg3);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border-radius:12px 12px 0 0}
-.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.25,.46,.45,.94);display:block}
-.pcard:hover .pcard-img img{transform:scale(1.08)}
-.pcard-overlay{position:absolute;inset:0;background:transparent;transition:background .3s;pointer-events:none}
-.pcard:hover .pcard-overlay{background:rgba(0,0,0,.08)}
-.pcard-badge{position:absolute;top:10px;left:10px;background:var(--accent);color:#000;font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:8px}
-.pcard-quick{position:absolute;bottom:0;left:0;right:0;background:rgba(9,9,9,.9);color:var(--fg);border:none;font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;padding:13px;cursor:pointer;transform:translateY(100%);transition:transform .32s cubic-bezier(.25,.46,.45,.94)}
-.pcard:hover .pcard-quick{transform:translateY(0)}
-.pcard-info{padding:14px 16px 18px}
-.pcard-name{font-size:13px;font-weight:500;letter-spacing:.3px;margin-bottom:3px;color:var(--fg)}
-.pcard-cat{font-size:10px;color:var(--fg3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px;font-family:'DM Mono',monospace}
-.pcard-price{font-family:'DM Mono',monospace;font-size:13px;color:var(--fg2)}
+      /* ── PRODUCT GRID ── */
+      .pgrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 16px;
+        padding: 4px;
+      }
+      .pcard {
+        cursor: pointer;
+        background: var(--bg);
+        transition: background 0.2s;
+        position: relative;
+        overflow: hidden;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+      .pcard:hover {
+        background: var(--bg2);
+      }
+      .pcard-img {
+        aspect-ratio: 3/4;
+        background: var(--bg3);
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px 12px 0 0;
+      }
+      .pcard-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        display: block;
+      }
+      .pcard:hover .pcard-img img {
+        transform: scale(1.08);
+      }
+      .pcard-overlay {
+        position: absolute;
+        inset: 0;
+        background: transparent;
+        transition: background 0.3s;
+        pointer-events: none;
+      }
+      .pcard:hover .pcard-overlay {
+        background: rgba(0, 0, 0, 0.08);
+      }
+      .pcard-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: var(--accent);
+        color: #000;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 8px;
+      }
+      .pcard-quick {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(9, 9, 9, 0.9);
+        color: var(--fg);
+        border: none;
+        font-family: "DM Sans", sans-serif;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 13px;
+        cursor: pointer;
+        transform: translateY(100%);
+        transition: transform 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .pcard:hover .pcard-quick {
+        transform: translateY(0);
+      }
+      .pcard-info {
+        padding: 14px 16px 18px;
+      }
+      .pcard-name {
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+        margin-bottom: 3px;
+        color: var(--fg);
+      }
+      .pcard-cat {
+        font-size: 10px;
+        color: var(--fg3);
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        font-family: "DM Mono", monospace;
+      }
+      .pcard-price {
+        font-family: "DM Mono", monospace;
+        font-size: 13px;
+        color: var(--fg2);
+      }
 
-/* ── SHOP PAGE ── */
-.shop-hdr{padding:52px 40px 30px;border-bottom:1px solid var(--border)}
-.shop-hdr h1{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:3px;color:var(--fg)}
-.shop-hdr p{color:var(--fg3);font-size:11px;font-family:'DM Mono',monospace;letter-spacing:.5px;margin-top:6px}
-.shop-filters{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
-.fpill{background:transparent;border:1px solid var(--border2);color:var(--fg3);font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:7px 18px;cursor:pointer;border-radius:20px;transition:all .2s}
-.fpill:hover{border-color:var(--fg3);color:var(--fg2)}
-.fpill.active{border-color:var(--accent);background:var(--accent);color:#000;font-weight:600}
+      /* ── SHOP PAGE ── */
+      .shop-hdr {
+        padding: 52px 40px 30px;
+        border-bottom: 1px solid var(--border);
+      }
+      .shop-hdr h1 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 52px;
+        letter-spacing: 3px;
+        color: var(--fg);
+      }
+      .shop-hdr p {
+        color: var(--fg3);
+        font-size: 11px;
+        font-family: "DM Mono", monospace;
+        letter-spacing: 0.5px;
+        margin-top: 6px;
+      }
+      .shop-filters {
+        display: flex;
+        gap: 8px;
+        margin-top: 22px;
+        flex-wrap: wrap;
+      }
+      .fpill {
+        background: transparent;
+        border: 1px solid var(--border2);
+        color: var(--fg3);
+        font-family: "DM Sans", sans-serif;
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 7px 18px;
+        cursor: pointer;
+        border-radius: 20px;
+        transition: all 0.2s;
+      }
+      .fpill:hover {
+        border-color: var(--fg3);
+        color: var(--fg2);
+      }
+      .fpill.active {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #000;
+        font-weight: 600;
+      }
 
-/* ── PRODUCT DETAIL ── */
-.pd-wrap{display:flex;min-height:calc(100vh - 62px);align-items:start}
-.pd-gallery{flex:0 0 54%;position:sticky;top:62px;height:calc(100vh - 62px);background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid var(--border)}
-.pd-gallery img{max-width:55%;max-height:50%;object-fit:contain;margin-bottom:28px;border-radius:8px}
-.pd-thumbs{display:flex;gap:8px}
-.pd-thumb{width:54px;height:66px;background:var(--bg3);border:1px solid var(--border);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:20px;opacity:.28;cursor:pointer;transition:all .2s}
-.pd-thumb.on,.pd-thumb:hover{border-color:var(--accent);opacity:.65}
+      /* ── PRODUCT DETAIL ── */
+      .pd-wrap {
+        display: flex;
+        min-height: calc(100vh - 62px);
+        align-items: start;
+      }
+      .pd-gallery {
+        flex: 0 0 54%;
+        position: sticky;
+        top: 62px;
+        height: calc(100vh - 62px);
+        background: var(--bg2);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-right: 1px solid var(--border);
+      }
+      .pd-gallery img {
+        max-width: 55%;
+        max-height: 50%;
+        object-fit: contain;
+        margin-bottom: 28px;
+        border-radius: 8px;
+      }
+      .pd-thumbs {
+        display: flex;
+        gap: 8px;
+      }
+      .pd-thumb {
+        width: 54px;
+        height: 66px;
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        opacity: 0.28;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .pd-thumb.on,
+      .pd-thumb:hover {
+        border-color: var(--accent);
+        opacity: 0.65;
+      }
 
-.pd-info{flex:1;padding:52px 44px;overflow-y:auto}
-.pd-crumb{display:flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--fg3);margin-bottom:32px}
-.pd-crumb button{background:none;border:none;color:var(--fg3);cursor:pointer;font-family:inherit;font-size:inherit;padding:0;transition:color .2s}
-.pd-crumb button:hover{color:var(--fg2)}
-.pd-crumb span{opacity:.4}
-.pd-brand{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-.pd-name{font-family:'Bebas Neue',sans-serif;font-size:56px;letter-spacing:2px;line-height:.9;color:var(--fg);margin-bottom:16px}
-.pd-prices{display:flex;align-items:baseline;gap:14px;margin-bottom:28px}
-.pd-aed{font-family:'DM Mono',monospace;font-size:24px;color:var(--fg)}
-.pd-usd{font-family:'DM Mono',monospace;font-size:13px;color:var(--fg3)}
-.pd-desc{font-size:14px;color:var(--fg2);line-height:1.85;margin-bottom:32px;max-width:420px;font-weight:300}
+      .pd-info {
+        flex: 1;
+        padding: 52px 44px;
+        overflow-y: auto;
+      }
+      .pd-crumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 1px;
+        color: var(--fg3);
+        margin-bottom: 32px;
+      }
+      .pd-crumb button {
+        background: none;
+        border: none;
+        color: var(--fg3);
+        cursor: pointer;
+        font-family: inherit;
+        font-size: inherit;
+        padding: 0;
+        transition: color 0.2s;
+      }
+      .pd-crumb button:hover {
+        color: var(--fg2);
+      }
+      .pd-crumb span {
+        opacity: 0.4;
+      }
+      .pd-brand {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+      .pd-name {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 56px;
+        letter-spacing: 2px;
+        line-height: 0.9;
+        color: var(--fg);
+        margin-bottom: 16px;
+      }
+      .pd-prices {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+      .pd-aed {
+        font-family: "DM Mono", monospace;
+        font-size: 24px;
+        color: var(--fg);
+      }
+      .pd-usd {
+        font-family: "DM Mono", monospace;
+        font-size: 13px;
+        color: var(--fg3);
+      }
+      .pd-desc {
+        font-size: 14px;
+        color: var(--fg2);
+        line-height: 1.85;
+        margin-bottom: 32px;
+        max-width: 420px;
+        font-weight: 300;
+      }
 
-.size-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.size-lbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--fg)}
-.size-guide-btn{background:none;border:none;color:var(--accent);font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;padding:0;letter-spacing:.3px}
-.size-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.sbtn{background:transparent;border:1px solid var(--border2);color:var(--fg3);font-size:12px;padding:9px 0;cursor:pointer;width:52px;text-align:center;transition:all .2s;font-family:'DM Mono',monospace;border-radius:2px}
-.sbtn:hover{border-color:var(--fg3);color:var(--fg)}
-.sbtn.on{border-color:var(--fg);background:var(--fg);color:#000;font-weight:600}
+      .size-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .size-lbl {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--fg);
+      }
+      .size-guide-btn {
+        background: none;
+        border: none;
+        color: var(--accent);
+        font-size: 11px;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        padding: 0;
+        letter-spacing: 0.3px;
+      }
+      .size-btns {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+      .sbtn {
+        background: transparent;
+        border: 1px solid var(--border2);
+        color: var(--fg3);
+        font-size: 12px;
+        padding: 9px 0;
+        cursor: pointer;
+        width: 52px;
+        text-align: center;
+        transition: all 0.2s;
+        font-family: "DM Mono", monospace;
+        border-radius: 2px;
+      }
+      .sbtn:hover {
+        border-color: var(--fg3);
+        color: var(--fg);
+      }
+      .sbtn.on {
+        border-color: var(--fg);
+        background: var(--fg);
+        color: #000;
+        font-weight: 600;
+      }
 
-.size-chart-panel{background:var(--bg2);border:1px solid var(--border2);border-radius:3px;margin-top:10px;overflow:hidden;max-height:0;transition:max-height .4s ease}
-.size-chart-panel.open{max-height:380px}
-.sch-head{padding:12px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-.sch-title{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--fg)}
-.sch-close{background:none;border:none;color:var(--fg3);cursor:pointer;font-size:18px;line-height:1;transition:color .2s}
-.sch-close:hover{color:var(--fg)}
-.sch-table{width:100%;border-collapse:collapse;font-size:11px}
-.sch-table th{background:var(--bg3);padding:8px 14px;text-align:left;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--fg3);border-bottom:1px solid var(--border)}
-.sch-table td{padding:9px 14px;border-bottom:1px solid var(--border);color:var(--fg2);font-family:'DM Mono',monospace}
-.sch-table tr:last-child td{border-bottom:none}
-.sch-table tr.hl td{background:rgba(201,168,76,.07);color:var(--fg);font-weight:500}
-.sch-table tr.hl td:first-child{color:var(--accent)}
+      .size-chart-panel {
+        background: var(--bg2);
+        border: 1px solid var(--border2);
+        border-radius: 3px;
+        margin-top: 10px;
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.4s ease;
+      }
+      .size-chart-panel.open {
+        max-height: 380px;
+      }
+      .sch-head {
+        padding: 12px 18px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .sch-title {
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--fg);
+      }
+      .sch-close {
+        background: none;
+        border: none;
+        color: var(--fg3);
+        cursor: pointer;
+        font-size: 18px;
+        line-height: 1;
+        transition: color 0.2s;
+      }
+      .sch-close:hover {
+        color: var(--fg);
+      }
+      .sch-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+      }
+      .sch-table th {
+        background: var(--bg3);
+        padding: 8px 14px;
+        text-align: left;
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--fg3);
+        border-bottom: 1px solid var(--border);
+      }
+      .sch-table td {
+        padding: 9px 14px;
+        border-bottom: 1px solid var(--border);
+        color: var(--fg2);
+        font-family: "DM Mono", monospace;
+      }
+      .sch-table tr:last-child td {
+        border-bottom: none;
+      }
+      .sch-table tr.hl td {
+        background: rgba(201, 168, 76, 0.07);
+        color: var(--fg);
+        font-weight: 500;
+      }
+      .sch-table tr.hl td:first-child {
+        color: var(--accent);
+      }
 
-.pd-cta{display:flex;gap:10px;margin-top:28px}
-.pd-add{flex:1;background:var(--fg);color:#000;border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:17px;cursor:pointer;border-radius:1px;transition:all .25s}
-.pd-add:hover:not(:disabled){background:var(--accent)}
-.pd-add:disabled{background:var(--bg4);color:var(--fg3);cursor:not-allowed}
-.pd-wish{background:transparent;border:1px solid var(--border2);color:var(--fg3);padding:17px 20px;cursor:pointer;transition:all .2s;border-radius:1px}
-.pd-wish:hover{border-color:var(--fg3);color:var(--fg)}
+      .pd-cta {
+        display: flex;
+        gap: 10px;
+        margin-top: 28px;
+      }
+      .pd-add {
+        flex: 1;
+        background: var(--fg);
+        color: #000;
+        border: none;
+        font-family: "DM Sans", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 17px;
+        cursor: pointer;
+        border-radius: 1px;
+        transition: all 0.25s;
+      }
+      .pd-add:hover:not(:disabled) {
+        background: var(--accent);
+      }
+      .pd-add:disabled {
+        background: var(--bg4);
+        color: var(--fg3);
+        cursor: not-allowed;
+      }
+      .pd-wish {
+        background: transparent;
+        border: 1px solid var(--border2);
+        color: var(--fg3);
+        padding: 17px 20px;
+        cursor: pointer;
+        transition: all 0.2s;
+        border-radius: 1px;
+      }
+      .pd-wish:hover {
+        border-color: var(--fg3);
+        color: var(--fg);
+      }
 
-.pd-specs{margin-top:36px;padding-top:28px;border-top:1px solid var(--border)}
-.pd-specs-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--fg3);margin-bottom:14px}
-.spec-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px}
-.spec-k{color:var(--fg3);font-family:'DM Mono',monospace}
-.spec-v{color:var(--fg);font-weight:500}
+      .pd-specs {
+        margin-top: 36px;
+        padding-top: 28px;
+        border-top: 1px solid var(--border);
+      }
+      .pd-specs-lbl {
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--fg3);
+        margin-bottom: 14px;
+      }
+      .spec-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 12px;
+      }
+      .spec-k {
+        color: var(--fg3);
+        font-family: "DM Mono", monospace;
+      }
+      .spec-v {
+        color: var(--fg);
+        font-weight: 500;
+      }
 
-/* ── RECO ── */
-.reco-wrap{border-top:1px solid var(--border);padding:56px 0 0}
-.reco-hdr{padding:0 40px 28px}
-.reco-eyebrow{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-.reco-title{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:2px;color:var(--fg)}
+      /* ── RECO ── */
+      .reco-wrap {
+        border-top: 1px solid var(--border);
+        padding: 56px 0 0;
+      }
+      .reco-hdr {
+        padding: 0 40px 28px;
+      }
+      .reco-eyebrow {
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      .reco-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 36px;
+        letter-spacing: 2px;
+        color: var(--fg);
+      }
 
-/* ── CART ── */
-.cart-wrap{padding:52px 40px}
-.cart-title{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:3px;color:var(--fg);margin-bottom:36px}
-.cart-empty{text-align:center;padding:80px 0}
-.cart-empty-icon{font-size:52px;opacity:.15;margin-bottom:20px}
-.cart-empty p{font-size:14px;color:var(--fg2);margin-bottom:24px}
-.cart-layout{display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:start}
-.cart-item{display:grid;grid-template-columns:86px 1fr auto;gap:18px;padding:22px 0;border-bottom:1px solid var(--border)}
-.ci-img{aspect-ratio:3/4;background:var(--bg2);border:1px solid var(--border);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:26px;opacity:.28}
-.ci-name{font-size:13px;font-weight:500;color:var(--fg);margin-bottom:3px}
-.ci-meta{font-size:10px;color:var(--fg3);font-family:'DM Mono',monospace;margin-bottom:12px}
-.ci-qty{display:flex;align-items:center;border:1px solid var(--border2);border-radius:2px;overflow:hidden;width:fit-content}
-.qty-btn{background:none;border:none;color:var(--fg);width:30px;height:30px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:background .15s}
-.qty-btn:hover{background:var(--bg3)}
-.qty-num{width:34px;text-align:center;font-family:'DM Mono',monospace;font-size:12px;color:var(--fg)}
-.ci-del{background:none;border:none;color:var(--fg3);font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;margin-top:8px;font-family:'DM Mono',monospace;padding:0;transition:color .2s;display:block}
-.ci-del:hover{color:var(--red)}
-.ci-price{font-family:'DM Mono',monospace;font-size:13px;color:var(--fg);text-align:right}
-.order-box{background:var(--bg2);border:1px solid var(--border);padding:28px;position:sticky;top:78px;border-radius:2px}
-.ob-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--fg);margin-bottom:22px}
-.ob-row{display:flex;justify-content:space-between;padding:9px 0;font-size:12px;border-bottom:1px solid var(--border);color:var(--fg2)}
-.ob-total{display:flex;justify-content:space-between;font-size:16px;font-weight:500;color:var(--fg);padding-top:14px;border-top:1px solid var(--border2);margin-top:2px}
-.ob-total span:last-child{font-family:'DM Mono',monospace}
-.checkout-btn{width:100%;background:var(--fg);color:#000;border:none;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:16px;cursor:pointer;margin-top:20px;border-radius:1px;transition:all .2s}
-.checkout-btn:hover{background:var(--accent)}
-.promo-row{display:flex;margin-top:14px}
-.promo-in{flex:1;background:var(--bg);border:1px solid var(--border2);border-right:none;color:var(--fg);font-family:'DM Mono',monospace;font-size:11px;padding:9px 12px;outline:none;border-radius:2px 0 0 2px}
-.promo-go{background:var(--bg3);border:1px solid var(--border2);color:var(--fg2);font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:9px 14px;cursor:pointer;font-family:'DM Sans',sans-serif;border-radius:0 2px 2px 0;transition:all .2s}
-.promo-go:hover{color:var(--fg)}
+      /* ── CART ── */
+      .cart-wrap {
+        padding: 52px 40px;
+      }
+      .cart-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 52px;
+        letter-spacing: 3px;
+        color: var(--fg);
+        margin-bottom: 36px;
+      }
+      .cart-empty {
+        text-align: center;
+        padding: 80px 0;
+      }
+      .cart-empty-icon {
+        font-size: 52px;
+        opacity: 0.15;
+        margin-bottom: 20px;
+      }
+      .cart-empty p {
+        font-size: 14px;
+        color: var(--fg2);
+        margin-bottom: 24px;
+      }
+      .cart-layout {
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 48px;
+        align-items: start;
+      }
+      .cart-item {
+        display: grid;
+        grid-template-columns: 86px 1fr auto;
+        gap: 18px;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .ci-img {
+        aspect-ratio: 3/4;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        opacity: 0.28;
+      }
+      .ci-name {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--fg);
+        margin-bottom: 3px;
+      }
+      .ci-meta {
+        font-size: 10px;
+        color: var(--fg3);
+        font-family: "DM Mono", monospace;
+        margin-bottom: 12px;
+      }
+      .ci-qty {
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--border2);
+        border-radius: 2px;
+        overflow: hidden;
+        width: fit-content;
+      }
+      .qty-btn {
+        background: none;
+        border: none;
+        color: var(--fg);
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.15s;
+      }
+      .qty-btn:hover {
+        background: var(--bg3);
+      }
+      .qty-num {
+        width: 34px;
+        text-align: center;
+        font-family: "DM Mono", monospace;
+        font-size: 12px;
+        color: var(--fg);
+      }
+      .ci-del {
+        background: none;
+        border: none;
+        color: var(--fg3);
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+        margin-top: 8px;
+        font-family: "DM Mono", monospace;
+        padding: 0;
+        transition: color 0.2s;
+        display: block;
+      }
+      .ci-del:hover {
+        color: var(--red);
+      }
+      .ci-price {
+        font-family: "DM Mono", monospace;
+        font-size: 13px;
+        color: var(--fg);
+        text-align: right;
+      }
+      .order-box {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        padding: 28px;
+        position: sticky;
+        top: 78px;
+        border-radius: 2px;
+      }
+      .ob-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 26px;
+        letter-spacing: 2px;
+        color: var(--fg);
+        margin-bottom: 22px;
+      }
+      .ob-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 9px 0;
+        font-size: 12px;
+        border-bottom: 1px solid var(--border);
+        color: var(--fg2);
+      }
+      .ob-total {
+        display: flex;
+        justify-content: space-between;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--fg);
+        padding-top: 14px;
+        border-top: 1px solid var(--border2);
+        margin-top: 2px;
+      }
+      .ob-total span:last-child {
+        font-family: "DM Mono", monospace;
+      }
+      .checkout-btn {
+        width: 100%;
+        background: var(--fg);
+        color: #000;
+        border: none;
+        font-family: "DM Sans", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 16px;
+        cursor: pointer;
+        margin-top: 20px;
+        border-radius: 1px;
+        transition: all 0.2s;
+      }
+      .checkout-btn:hover {
+        background: var(--accent);
+      }
+      .promo-row {
+        display: flex;
+        margin-top: 14px;
+      }
+      .promo-in {
+        flex: 1;
+        background: var(--bg);
+        border: 1px solid var(--border2);
+        border-right: none;
+        color: var(--fg);
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        padding: 9px 12px;
+        outline: none;
+        border-radius: 2px 0 0 2px;
+      }
+      .promo-go {
+        background: var(--bg3);
+        border: 1px solid var(--border2);
+        color: var(--fg2);
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 9px 14px;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        border-radius: 0 2px 2px 0;
+        transition: all 0.2s;
+      }
+      .promo-go:hover {
+        color: var(--fg);
+      }
 
-/* ── TOAST ── */
-.toast{position:fixed;bottom:28px;right:28px;background:var(--fg);color:#000;font-size:12px;font-weight:600;padding:12px 22px;z-index:9999;transform:translateY(80px);opacity:0;transition:all .3s;border-radius:2px;pointer-events:none;letter-spacing:.5px}
-.toast.show{transform:translateY(0);opacity:1}
+      /* ── TOAST ── */
+      .toast {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        background: var(--fg);
+        color: #000;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 12px 22px;
+        z-index: 9999;
+        transform: translateY(80px);
+        opacity: 0;
+        transition: all 0.3s;
+        border-radius: 2px;
+        pointer-events: none;
+        letter-spacing: 0.5px;
+      }
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
 
-/* ── FOOTER ── */
-footer{background:var(--bg2);border-top:1px solid var(--border);padding:56px 40px 28px}
-.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
-.ft-logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--fg);margin-bottom:10px}
-.ft-logo span{color:var(--accent)}
-.ft-tag{font-size:12px;color:var(--fg3);line-height:1.75;max-width:200px}
-.ft-col-title{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-.ft-col a{display:block;font-size:12px;color:var(--fg3);margin-bottom:9px;cursor:pointer;transition:color .2s;text-decoration:none}
-.ft-col a:hover{color:var(--fg)}
-.ft-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between}
-.ft-copy{font-size:11px;color:var(--fg3);font-family:'DM Mono',monospace;letter-spacing:.5px}
-</style>
-</head>
-<body>
-<div id="app"></div>
-<script>
-const P=[
-  {id:1,name:'Void Oversized Tee',cat:'T-Shirts',price:89,aed:327,badge:'New',img:'images/tshirt.png',
-   desc:'Our signature oversized silhouette in heavyweight 300gsm cotton. Drop shoulder construction with raw hem detailing. A canvas for the understated.',
-   sizes:['XS','S','M','L','XL','XXL'],
-   specs:{Material:'300gsm Cotton',Fit:'Oversized',Origin:'Nepal',Care:'Cold wash, no tumble dry'},
-   related:[6,2,3]},
-  {id:2,name:'Drift Cargo Pants',cat:'Bottoms',price:159,aed:584,badge:'',img:'images/pants.png',
-   desc:'Relaxed utility cargo with zip-close side pockets and adjustable ankle cinches. Built for the in-between seasons.',
-   sizes:['XS','S','M','L','XL'],
-   specs:{Material:'95% Cotton 5% Elastane',Fit:'Relaxed',Origin:'Nepal',Care:'Cold wash'},
-   related:[1,3,7]},
-  {id:3,name:'Ghost Hoodie',cat:'Hoodies',price:145,aed:532,badge:'Hot',img:'images/hoodie.png',
-   desc:'Premium fleece-lined pullover with kangaroo pocket and tonal embroidery. The kind you never want to take off.',
-   sizes:['S','M','L','XL','XXL'],
-   specs:{Material:'380gsm Fleece Cotton',Fit:'Regular',Origin:'Nepal',Care:'Gentle wash'},
-   related:[1,2,7]},
-  {id:4,name:'Fade Quarter Zip',cat:'Hoodies',price:129,aed:474,badge:'',img:'images/quarterzip.png',
-   desc:'Soft-knit quarter zip with brushed interior. Tonal brass zip pull. Unisex fit, wears clean over any base layer.',
-   sizes:['XS','S','M','L','XL'],
-   specs:{Material:'260gsm Brushed Knit',Fit:'Unisex',Origin:'Nepal',Care:'Hand wash'},
-   related:[6,5,7]},
-  {id:5,name:'Ash Shorts',cat:'Bottoms',price:79,aed:290,badge:'',img:'images/shorts.png',
-   desc:'Lightweight training short with elastic waistband and reflective side seam. Two deep side pockets.',
-   sizes:['XS','S','M','L','XL'],
-   specs:{Material:'200gsm Ripstop',Fit:'Relaxed',Origin:'Nepal',Care:'Machine wash'},
-   related:[1,6,7]},
-  {id:6,name:'Mirage Long Sleeve',cat:'T-Shirts',price:99,aed:363,badge:'New',img:'images/longsleeve.png',
-   desc:'Extended length long sleeve with split hem and ribbed cuffs. Lightweight and breathable for layering.',
-   sizes:['XS','S','M','L','XL','XXL'],
-   specs:{Material:'220gsm Cotton Modal',Fit:'Long',Origin:'Nepal',Care:'Cold wash'},
-   related:[2,8,7]},
-  {id:7,name:'Drift Bucket Hat',cat:'Accessories',price:55,aed:202,badge:'',img:'images/hat.png',
-   desc:'Unstructured 6-panel bucket hat with embroidered logo and adjustable chin cord. Daily carry.',
-   sizes:['One Size'],
-   specs:{Material:'100% Cotton Canvas',Fit:'Adjustable',Origin:'Nepal',Care:'Spot clean'},
-   related:[1,3,2]},
-  {id:8,name:'Concrete Crewneck',cat:'Hoodies',price:135,aed:496,badge:'',img:'images/crewneck.png',
-   desc:'Heavyweight crewneck with puff print wordmark on chest. Minimal and loud at once.',
-   sizes:['S','M','L','XL','XXL'],
-   specs:{Material:'350gsm Cotton',Fit:'Regular',Origin:'Nepal',Care:'Cold wash'},
-   related:[1,2,7]},
-];
+      /* ── FOOTER ── */
+      footer {
+        background: var(--bg2);
+        border-top: 1px solid var(--border);
+        padding: 56px 40px 28px;
+      }
+      .ft-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+      .ft-logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 26px;
+        letter-spacing: 2px;
+        color: var(--fg);
+        margin-bottom: 10px;
+      }
+      .ft-logo span {
+        color: var(--accent);
+      }
+      .ft-tag {
+        font-size: 12px;
+        color: var(--fg3);
+        line-height: 1.75;
+        max-width: 200px;
+      }
+      .ft-col-title {
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 14px;
+      }
+      .ft-col a {
+        display: block;
+        font-size: 12px;
+        color: var(--fg3);
+        margin-bottom: 9px;
+        cursor: pointer;
+        transition: color 0.2s;
+        text-decoration: none;
+      }
+      .ft-col a:hover {
+        color: var(--fg);
+      }
+      .ft-bottom {
+        border-top: 1px solid var(--border);
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .ft-copy {
+        font-size: 11px;
+        color: var(--fg3);
+        font-family: "DM Mono", monospace;
+        letter-spacing: 0.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      const P = [
+        {
+          id: 1,
+          name: "Void Oversized Tee",
+          cat: "T-Shirts",
+          price: 89,
+          aed: 327,
+          badge: "New",
+          img: "images/tshirt.png",
+          desc: "Our signature oversized silhouette in heavyweight 300gsm cotton. Drop shoulder construction with raw hem detailing. A canvas for the understated.",
+          sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+          specs: {
+            Material: "300gsm Cotton",
+            Fit: "Oversized",
+            Origin: "Nepal",
+            Care: "Cold wash, no tumble dry",
+          },
+          related: [6, 2, 3],
+        },
+        {
+          id: 2,
+          name: "Drift Cargo Pants",
+          cat: "Bottoms",
+          price: 159,
+          aed: 584,
+          badge: "",
+          img: "images/pants.png",
+          desc: "Relaxed utility cargo with zip-close side pockets and adjustable ankle cinches. Built for the in-between seasons.",
+          sizes: ["XS", "S", "M", "L", "XL"],
+          specs: {
+            Material: "95% Cotton 5% Elastane",
+            Fit: "Relaxed",
+            Origin: "Nepal",
+            Care: "Cold wash",
+          },
+          related: [1, 3, 7],
+        },
+        {
+          id: 3,
+          name: "Ghost Hoodie",
+          cat: "Hoodies",
+          price: 145,
+          aed: 532,
+          badge: "Hot",
+          img: "images/hoodie.png",
+          desc: "Premium fleece-lined pullover with kangaroo pocket and tonal embroidery. The kind you never want to take off.",
+          sizes: ["S", "M", "L", "XL", "XXL"],
+          specs: {
+            Material: "380gsm Fleece Cotton",
+            Fit: "Regular",
+            Origin: "Nepal",
+            Care: "Gentle wash",
+          },
+          related: [1, 2, 7],
+        },
+        {
+          id: 4,
+          name: "Fade Quarter Zip",
+          cat: "Hoodies",
+          price: 129,
+          aed: 474,
+          badge: "",
+          img: "images/quarterzip.png",
+          desc: "Soft-knit quarter zip with brushed interior. Tonal brass zip pull. Unisex fit, wears clean over any base layer.",
+          sizes: ["XS", "S", "M", "L", "XL"],
+          specs: {
+            Material: "260gsm Brushed Knit",
+            Fit: "Unisex",
+            Origin: "Nepal",
+            Care: "Hand wash",
+          },
+          related: [6, 5, 7],
+        },
+        {
+          id: 5,
+          name: "Ash Shorts",
+          cat: "Bottoms",
+          price: 79,
+          aed: 290,
+          badge: "",
+          img: "images/shorts.png",
+          desc: "Lightweight training short with elastic waistband and reflective side seam. Two deep side pockets.",
+          sizes: ["XS", "S", "M", "L", "XL"],
+          specs: {
+            Material: "200gsm Ripstop",
+            Fit: "Relaxed",
+            Origin: "Nepal",
+            Care: "Machine wash",
+          },
+          related: [1, 6, 7],
+        },
+        {
+          id: 6,
+          name: "Mirage Long Sleeve",
+          cat: "T-Shirts",
+          price: 99,
+          aed: 363,
+          badge: "New",
+          img: "images/longsleeve.png",
+          desc: "Extended length long sleeve with split hem and ribbed cuffs. Lightweight and breathable for layering.",
+          sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+          specs: {
+            Material: "220gsm Cotton Modal",
+            Fit: "Long",
+            Origin: "Nepal",
+            Care: "Cold wash",
+          },
+          related: [2, 8, 7],
+        },
+        {
+          id: 7,
+          name: "Drift Bucket Hat",
+          cat: "Accessories",
+          price: 55,
+          aed: 202,
+          badge: "",
+          img: "images/hat.png",
+          desc: "Unstructured 6-panel bucket hat with embroidered logo and adjustable chin cord. Daily carry.",
+          sizes: ["One Size"],
+          specs: {
+            Material: "100% Cotton Canvas",
+            Fit: "Adjustable",
+            Origin: "Nepal",
+            Care: "Spot clean",
+          },
+          related: [1, 3, 2],
+        },
+        {
+          id: 8,
+          name: "Concrete Crewneck",
+          cat: "Hoodies",
+          price: 135,
+          aed: 496,
+          badge: "",
+          img: "images/crewneck.png",
+          desc: "Heavyweight crewneck with puff print wordmark on chest. Minimal and loud at once.",
+          sizes: ["S", "M", "L", "XL", "XXL"],
+          specs: {
+            Material: "350gsm Cotton",
+            Fit: "Regular",
+            Origin: "Nepal",
+            Care: "Cold wash",
+          },
+          related: [1, 2, 7],
+        },
+      ];
 
-const SC={
-  'T-Shirts':{cols:['chest','waist','length'],lbl:{chest:'Chest (cm)',waist:'Waist (cm)',length:'Length (cm)'},rows:[{size:'XS',chest:'82–88',waist:'72–76',length:'68'},{size:'S',chest:'88–94',waist:'76–82',length:'70'},{size:'M',chest:'94–100',waist:'82–88',length:'73'},{size:'L',chest:'100–108',waist:'88–96',length:'76'},{size:'XL',chest:'108–116',waist:'96–104',length:'79'},{size:'XXL',chest:'116–124',waist:'104–112',length:'82'}]},
-  'Hoodies':{cols:['chest','shoulder','length'],lbl:{chest:'Chest (cm)',shoulder:'Shoulder (cm)',length:'Length (cm)'},rows:[{size:'S',chest:'90–96',shoulder:'44',length:'65'},{size:'M',chest:'96–102',shoulder:'46',length:'68'},{size:'L',chest:'102–110',shoulder:'49',length:'71'},{size:'XL',chest:'110–118',shoulder:'52',length:'74'},{size:'XXL',chest:'118–126',shoulder:'55',length:'77'}]},
-  'Bottoms':{cols:['waist','hip','inseam'],lbl:{waist:'Waist (cm)',hip:'Hip (cm)',inseam:'Inseam (cm)'},rows:[{size:'XS',waist:'68–72',hip:'88–92',inseam:'76'},{size:'S',waist:'72–76',hip:'92–96',inseam:'77'},{size:'M',waist:'76–82',hip:'96–102',inseam:'78'},{size:'L',waist:'82–90',hip:'102–110',inseam:'79'},{size:'XL',waist:'90–98',hip:'110–118',inseam:'80'}]},
-};
+      const SC = {
+        "T-Shirts": {
+          cols: ["chest", "waist", "length"],
+          lbl: {
+            chest: "Chest (cm)",
+            waist: "Waist (cm)",
+            length: "Length (cm)",
+          },
+          rows: [
+            { size: "XS", chest: "82–88", waist: "72–76", length: "68" },
+            { size: "S", chest: "88–94", waist: "76–82", length: "70" },
+            { size: "M", chest: "94–100", waist: "82–88", length: "73" },
+            { size: "L", chest: "100–108", waist: "88–96", length: "76" },
+            { size: "XL", chest: "108–116", waist: "96–104", length: "79" },
+            { size: "XXL", chest: "116–124", waist: "104–112", length: "82" },
+          ],
+        },
+        Hoodies: {
+          cols: ["chest", "shoulder", "length"],
+          lbl: {
+            chest: "Chest (cm)",
+            shoulder: "Shoulder (cm)",
+            length: "Length (cm)",
+          },
+          rows: [
+            { size: "S", chest: "90–96", shoulder: "44", length: "65" },
+            { size: "M", chest: "96–102", shoulder: "46", length: "68" },
+            { size: "L", chest: "102–110", shoulder: "49", length: "71" },
+            { size: "XL", chest: "110–118", shoulder: "52", length: "74" },
+            { size: "XXL", chest: "118–126", shoulder: "55", length: "77" },
+          ],
+        },
+        Bottoms: {
+          cols: ["waist", "hip", "inseam"],
+          lbl: { waist: "Waist (cm)", hip: "Hip (cm)", inseam: "Inseam (cm)" },
+          rows: [
+            { size: "XS", waist: "68–72", hip: "88–92", inseam: "76" },
+            { size: "S", waist: "72–76", hip: "92–96", inseam: "77" },
+            { size: "M", waist: "76–82", hip: "96–102", inseam: "78" },
+            { size: "L", waist: "82–90", hip: "102–110", inseam: "79" },
+            { size: "XL", waist: "90–98", hip: "110–118", inseam: "80" },
+          ],
+        },
+      };
 
-const CATS=['All','T-Shirts','Hoodies','Bottoms','Accessories'];
-let pg='home',prevPg='home',cart=[],curP=null,selSz='',filter='All',showSC=false,toastT=null;
-try{cart=JSON.parse(localStorage.getItem('dt5')||'[]')}catch(e){}
+      const CATS = ["All", "T-Shirts", "Hoodies", "Bottoms", "Accessories"];
+      let pg = "home",
+        prevPg = "home",
+        cart = [],
+        curP = null,
+        selSz = "",
+        filter = "All",
+        showSC = false,
+        toastT = null,
+        sgCat = "All";
+      try {
+        cart = JSON.parse(localStorage.getItem("dt5") || "[]");
+      } catch (e) {}
 
-const saveCart=()=>{try{localStorage.setItem('dt5',JSON.stringify(cart))}catch(e){}};
-const cartQty=()=>cart.reduce((a,i)=>a+i.qty,0);
-const cartTotal=()=>cart.reduce((a,i)=>a+i.aed*i.qty,0);
-const pImage=(pid)=>{const p=P.find(x=>x.id===pid);return p?p.img:''};
+      const saveCart = () => {
+        try {
+          localStorage.setItem("dt5", JSON.stringify(cart));
+        } catch (e) {}
+      };
+      const cartQty = () => cart.reduce((a, i) => a + i.qty, 0);
+      const cartTotal = () => cart.reduce((a, i) => a + i.aed * i.qty, 0);
+      const pImage = (pid) => {
+        const p = P.find((x) => x.id === pid);
+        return p ? p.img : "";
+      };
 
-function toast(msg){
-  const t=document.getElementById('toast');if(!t)return;
-  t.textContent=msg;t.classList.add('show');
-  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2400);
-}
+      function toast(msg) {
+        const t = document.getElementById("toast");
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastT);
+        toastT = setTimeout(() => t.classList.remove("show"), 2400);
+      }
 
-function addCart(pid,sz){
-  const p=P.find(x=>x.id===pid);if(!p)return;
-  const key=`${pid}-${sz}`;const ex=cart.find(i=>i.key===key);
-  if(ex)ex.qty++;else cart.push({key,id:p.id,name:p.name,aed:p.aed,size:sz,img:p.img,qty:1});
-  saveCart();render();toast(`${p.name} — added to bag`);
-}
-function delCart(key){cart=cart.filter(i=>i.key!==key);saveCart();render()}
-function updQty(key,d){const it=cart.find(i=>i.key===key);if(!it)return;it.qty+=d;if(it.qty<=0)cart=cart.filter(i=>i.key!==key);saveCart();render()}
+      function addCart(pid, sz) {
+        const p = P.find((x) => x.id === pid);
+        if (!p) return;
+        const key = `${pid}-${sz}`;
+        const ex = cart.find((i) => i.key === key);
+        if (ex) ex.qty++;
+        else
+          cart.push({
+            key,
+            id: p.id,
+            name: p.name,
+            aed: p.aed,
+            size: sz,
+            img: p.img,
+            qty: 1,
+          });
+        saveCart();
+        render();
+        toast(`${p.name} — added to bag`);
+      }
+      function delCart(key) {
+        cart = cart.filter((i) => i.key !== key);
+        saveCart();
+        render();
+      }
+      function updQty(key, d) {
+        const it = cart.find((i) => i.key === key);
+        if (!it) return;
+        it.qty += d;
+        if (it.qty <= 0) cart = cart.filter((i) => i.key !== key);
+        saveCart();
+        render();
+      }
 
-function go(to){prevPg=pg==='product'?prevPg:pg;pg=to;selSz='';showSC=false;window.scrollTo(0,0);render()}
-function goShop(cat){filter=cat;prevPg=pg==='product'?prevPg:pg;pg='shop';selSz='';showSC=false;window.scrollTo(0,0);render()}
-function openP(pid){curP=P.find(p=>p.id===pid);selSz='';showSC=false;if(pg!=='product')prevPg=pg;pg='product';window.scrollTo(0,0);render()}
-function setSz(s){selSz=s;render()}
-function togSC(){showSC=!showSC;render()}
+      function go(to) {
+        prevPg = pg === "product" ? prevPg : pg;
+        pg = to;
+        selSz = "";
+        showSC = false;
+        sgCat = "All";
+        window.scrollTo(0, 0);
+        render();
+      }
+      function goShop(cat) {
+        filter = cat;
+        prevPg = pg === "product" ? prevPg : pg;
+        pg = "shop";
+        selSz = "";
+        showSC = false;
+        window.scrollTo(0, 0);
+        render();
+      }
+      function openP(pid) {
+        curP = P.find((p) => p.id === pid);
+        selSz = "";
+        showSC = false;
+        if (pg !== "product") prevPg = pg;
+        pg = "product";
+        window.scrollTo(0, 0);
+        render();
+      }
+      function setSz(s) {
+        selSz = s;
+        render();
+      }
+      function togSC() {
+        showSC = !showSC;
+        render();
+      }
 
-const fProducts=()=>filter==='All'?P:P.filter(p=>p.cat===filter);
+      const fProducts = () =>
+        filter === "All" ? P : P.filter((p) => p.cat === filter);
 
-function rNav(){
-  return`<nav>
+      function rNav() {
+        return `<nav>
     <div class="nav-logo" onclick="go('home')">DRIFTED <span>THREADS</span></div>
     <div class="nav-links">
-      <button class="nav-link ${pg==='home'?'active':''}" onclick="go('home')">Home</button>
+      <button class="nav-link ${pg === "home" ? "active" : ""}" onclick="go('home')">Home</button>
       <div class="nav-shop-wrap">
-        <button class="nav-link ${['shop','product'].includes(pg)?'active':''}" onclick="goShop('All')">Shop</button>
+        <button class="nav-link ${["shop", "product"].includes(pg) ? "active" : ""}" onclick="goShop('All')">Shop</button>
         <div class="nav-dd">
-          <span class="nav-dd-label">Categories</span>
-          <button class="nav-dd-item" onclick="goShop('All')">— All Products</button>
-          <div class="nav-dd-divider"></div>
           <button class="nav-dd-item" onclick="goShop('T-Shirts')">T-Shirts</button>
           <button class="nav-dd-item" onclick="goShop('Hoodies')">Hoodies</button>
           <button class="nav-dd-item" onclick="goShop('Bottoms')">Bottoms</button>
           <button class="nav-dd-item" onclick="goShop('Accessories')">Accessories</button>
         </div>
       </div>
-      <button class="nav-link ${pg==='about'?'active':''}" onclick="go('about')">About</button>
+      <button class="nav-link ${pg === "about" ? "active" : ""}" onclick="go('about')">About</button>
     </div>
     <div class="nav-right">
       <button class="cart-btn" onclick="go('cart')">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-        Bag${cartQty()>0?` <span class="cart-count">${cartQty()}</span>`:''}
+        Bag${cartQty() > 0 ? ` <span class="cart-count">${cartQty()}</span>` : ""}
       </button>
     </div>
   </nav>`;
-}
+      }
 
-function rCard(p){
-  return`<div class="pcard" onclick="openP(${p.id})">
+      function rCard(p) {
+        return `<div class="pcard" onclick="openP(${p.id})">
     <div class="pcard-img">
       <img src="${p.img}" alt="${p.name}" loading="lazy"/>
       <div class="pcard-overlay"></div>
-      ${p.badge?`<div class="pcard-badge">${p.badge}</div>`:''}
+      ${p.badge ? `<div class="pcard-badge">${p.badge}</div>` : ""}
       <button class="pcard-quick" onclick="event.stopPropagation();openP(${p.id})">Quick View</button>
     </div>
     <div class="pcard-info">
@@ -328,10 +1483,10 @@ function rCard(p){
       <div class="pcard-price">RS ${p.aed}</div>
     </div>
   </div>`;
-}
+      }
 
-function rHome(){
-  return`<div class="page">
+      function rHome() {
+        return `<div class="page">
     <div class="hero">
       <div class="hero-grid"></div><div class="hero-vignette"></div>
       <div class="hero-content">
@@ -342,51 +1497,61 @@ function rHome(){
       </div>
       <div class="hero-scroll"><div class="scroll-bar"></div><span>Scroll</span></div>
     </div>
-    <div class="marquee-wrap"><div class="marquee-track">${Array(8).fill('DRIFTED THREADS &nbsp;·&nbsp; NEW DROP &nbsp;·&nbsp; LIMITED PIECES &nbsp;·&nbsp; WEAR DIFFERENT &nbsp;·&nbsp;').join('')}</div></div>
+    <div class="marquee-wrap"><div class="marquee-track">${Array(8).fill("DRIFTED THREADS &nbsp;·&nbsp; NEW DROP &nbsp;·&nbsp; LIMITED PIECES &nbsp;·&nbsp; WEAR DIFFERENT &nbsp;·&nbsp;").join("")}</div></div>
     <div class="section">
       <div class="eyebrow">Browse by category</div>
       <div class="sec-title">Shop the Collection</div>
       <div class="pgrid" style="grid-template-columns:repeat(3,1fr)">
-        ${[P[2],P[0],P[1]].map(rCard).join('')}
+        ${[P[2], P[0], P[1]].map(rCard).join("")}
       </div>
       <div style="display:flex;gap:8px;margin-top:28px;flex-wrap:wrap">
-        ${CATS.filter(c=>c!=='All').map(c=>`<button class="fpill" onclick="goShop('${c}')">Shop ${c} →</button>`).join('')}
+        ${CATS.filter((c) => c !== "All")
+          .map(
+            (c) =>
+              `<button class="fpill" onclick="goShop('${c}')">Shop ${c} →</button>`,
+          )
+          .join("")}
       </div>
     </div>
     <div class="divider"></div>
     <div class="section">
       <div class="eyebrow">Just in</div>
       <div class="sec-title">New Arrivals</div>
-      <div class="pgrid">${P.filter(p=>p.badge).map(rCard).join('')}</div>
+      <div class="pgrid">${P.filter((p) => p.badge)
+        .map(rCard)
+        .join("")}</div>
     </div>
     ${rFooter()}
   </div>`;
-}
+      }
 
-function rShop(){
-  const prods=fProducts();
-  return`<div class="page">
+      function rShop() {
+        const prods = fProducts();
+        return `<div class="page">
     <div class="shop-hdr">
-      <h1>${filter==='All'?'All Products':filter}</h1>
+      <h1>${filter === "All" ? "All Products" : filter}</h1>
       <p>${prods.length} pieces</p>
       <div class="shop-filters">
-        ${CATS.map(c=>`<button class="fpill ${filter===c?'active':''}" onclick="filter='${c}';render()">${c}</button>`).join('')}
+        ${CATS.map((c) => `<button class="fpill ${filter === c ? "active" : ""}" onclick="filter='${c}';render()">${c}</button>`).join("")}
       </div>
     </div>
-    <div class="pgrid">${prods.map(rCard).join('')}</div>
+    <div class="pgrid">${prods.map(rCard).join("")}</div>
     ${rFooter()}
   </div>`;
-}
+      }
 
-function rProduct(){
-  const p=curP;if(!p)return'';
-  const chart=SC[p.cat];
-  const related=(p.related||[]).map(id=>P.find(x=>x.id===id)).filter(Boolean);
-  return`<div class="page">
+      function rProduct() {
+        const p = curP;
+        if (!p) return "";
+        const chart = SC[p.cat];
+        const related = (p.related || [])
+          .map((id) => P.find((x) => x.id === id))
+          .filter(Boolean);
+        return `<div class="page">
     <div class="pd-wrap">
       <div class="pd-gallery">
         <img src="${p.img}" alt="${p.name}" style="max-width:55%;max-height:50%;object-fit:contain;margin-bottom:28px;border-radius:8px"/>
-        <div class="pd-thumbs">${[0,1,2].map(i=>`<div class="pd-thumb ${i===0?'on':''}" style="overflow:hidden;padding:0"><img src="${p.img}" style="width:100%;height:100%;object-fit:cover"/></div>`).join('')}</div>
+        <div class="pd-thumbs">${[0, 1, 2].map((i) => `<div class="pd-thumb ${i === 0 ? "on" : ""}" style="overflow:hidden;padding:0"><img src="${p.img}" style="width:100%;height:100%;object-fit:cover"/></div>`).join("")}</div>
       </div>
       <div class="pd-info">
         <div class="pd-crumb">
@@ -400,20 +1565,24 @@ function rProduct(){
         <p class="pd-desc">${p.desc}</p>
         <div class="size-row">
           <span class="size-lbl">Select size</span>
-          ${chart?`<button class="size-guide-btn" onclick="togSC()">Size guide</button>`:''}
+          ${chart ? `<button class="size-guide-btn" onclick="togSC()">Size guide</button>` : ""}
         </div>
-        <div class="size-btns">${p.sizes.map(s=>`<button class="sbtn ${selSz===s?'on':''}" onclick="setSz('${s}')">${s}</button>`).join('')}</div>
-        ${chart?`
-        <div class="size-chart-panel ${showSC?'open':''}">
+        <div class="size-btns">${p.sizes.map((s) => `<button class="sbtn ${selSz === s ? "on" : ""}" onclick="setSz('${s}')">${s}</button>`).join("")}</div>
+        ${
+          chart
+            ? `
+        <div class="size-chart-panel ${showSC ? "open" : ""}">
           <div class="sch-head"><span class="sch-title">Measurements</span><button class="sch-close" onclick="togSC()">×</button></div>
           <table class="sch-table">
-            <thead><tr><th>Size</th>${chart.cols.map(c=>`<th>${chart.lbl[c]}</th>`).join('')}</tr></thead>
-            <tbody>${chart.rows.map(r=>`<tr class="${selSz===r.size?'hl':''}"><td>${r.size}</td>${chart.cols.map(c=>`<td>${r[c]}</td>`).join('')}</tr>`).join('')}</tbody>
+            <thead><tr><th>Size</th>${chart.cols.map((c) => `<th>${chart.lbl[c]}</th>`).join("")}</tr></thead>
+            <tbody>${chart.rows.map((r) => `<tr class="${selSz === r.size ? "hl" : ""}"><td>${r.size}</td>${chart.cols.map((c) => `<td>${r[c]}</td>`).join("")}</tr>`).join("")}</tbody>
           </table>
-        </div>`:''}
+        </div>`
+            : ""
+        }
         <div class="pd-cta">
-          <button class="pd-add" ${!selSz?'disabled':''} onclick="addCart(${p.id},'${selSz}')">
-            ${selSz?`Add to Bag — RS ${p.aed}`:'Select a Size First'}
+          <button class="pd-add" ${!selSz ? "disabled" : ""} onclick="addCart(${p.id},'${selSz}')">
+            ${selSz ? `Add to Bag — RS ${p.aed}` : "Select a Size First"}
           </button>
           <button class="pd-wish" title="Wishlist">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
@@ -421,28 +1590,43 @@ function rProduct(){
         </div>
         <div class="pd-specs">
           <div class="pd-specs-lbl">Product Details</div>
-          ${Object.entries(p.specs).map(([k,v])=>`<div class="spec-row"><span class="spec-k">${k}</span><span class="spec-v">${v}</span></div>`).join('')}
+          ${Object.entries(p.specs)
+            .map(
+              ([k, v]) =>
+                `<div class="spec-row"><span class="spec-k">${k}</span><span class="spec-v">${v}</span></div>`,
+            )
+            .join("")}
         </div>
       </div>
     </div>
-    ${related.length?`
+    ${
+      related.length
+        ? `
     <div class="reco-wrap">
       <div class="reco-hdr"><div class="reco-eyebrow">Complete the fit</div><div class="reco-title">You May Also Like</div></div>
-      <div class="pgrid" style="grid-template-columns:repeat(${related.length},1fr)">${related.map(rCard).join('')}</div>
-    </div>`:''}
+      <div class="pgrid" style="grid-template-columns:repeat(${related.length},1fr)">${related.map(rCard).join("")}</div>
+    </div>`
+        : ""
+    }
     ${rFooter()}
   </div>`;
-}
+      }
 
-function rCart(){
-  const qty=cartQty(),total=cartTotal();
-  return`<div class="page">
+      function rCart() {
+        const qty = cartQty(),
+          total = cartTotal();
+        return `<div class="page">
     <div class="cart-wrap">
       <h1 class="cart-title">Your Bag</h1>
-      ${qty===0?`<div class="cart-empty"><div class="cart-empty-icon">🛍</div><p>Your bag is empty</p><button class="btn-primary" onclick="goShop('All')">Continue Shopping</button></div>`:`
+      ${
+        qty === 0
+          ? `<div class="cart-empty"><div class="cart-empty-icon">🛍</div><p>Your bag is empty</p><button class="btn-primary" onclick="goShop('All')">Continue Shopping</button></div>`
+          : `
       <div class="cart-layout">
-        <div>${cart.map(it=>`<div class="cart-item">
-          <div class="ci-img" style="overflow:hidden;padding:0"><img src="${it.img||pImage(it.id)}" style="width:100%;height:100%;object-fit:cover"/></div>
+        <div>${cart
+          .map(
+            (it) => `<div class="cart-item">
+          <div class="ci-img" style="overflow:hidden;padding:0"><img src="${it.img || pImage(it.id)}" style="width:100%;height:100%;object-fit:cover"/></div>
           <div>
             <div class="ci-name">${it.name}</div>
             <div class="ci-meta">Size: ${it.size}</div>
@@ -453,8 +1637,10 @@ function rCart(){
             </div>
             <button class="ci-del" onclick="delCart('${it.key}')">Remove</button>
           </div>
-          <div class="ci-price">RS ${it.aed*it.qty}</div>
-        </div>`).join('')}</div>
+          <div class="ci-price">RS ${it.aed * it.qty}</div>
+        </div>`,
+          )
+          .join("")}</div>
         <div class="order-box">
           <h2 class="ob-title">Summary</h2>
           <div class="ob-row"><span>Subtotal (${qty} items)</span><span style="font-family:'DM Mono',monospace;color:var(--fg)">RS ${total}</span></div>
@@ -464,63 +1650,123 @@ function rCart(){
           <div class="promo-row"><input class="promo-in" placeholder="Promo code"/><button class="promo-go">Apply</button></div>
           <button class="checkout-btn" onclick="toast('Checkout coming soon!')">Proceed to Checkout →</button>
         </div>
-      </div>`}
+      </div>`
+      }
     </div>
     ${rFooter()}
   </div>`;
-}
+      }
 
-function rAbout(){
-  return`<div class="page">
+      function rAbout() {
+        return `<div class="page">
     <div style="padding:80px 40px;border-bottom:1px solid var(--border)">
       <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,8vw,96px);line-height:.92;letter-spacing:3px;margin-bottom:32px;color:var(--fg)">MADE FOR<br>THOSE WHO<br>DRIFT.</h1>
       <p style="max-width:560px;font-size:14px;color:var(--fg2);line-height:1.9;font-weight:300">Drifted Threads was born in Nepal, built for everywhere. We create minimal, heavyweight pieces for people who don't follow — they drift. No noise. Just quality cuts, premium fabrics, and a philosophy rooted in quiet confidence.</p>
       <div style="margin-top:36px"><button class="btn-primary" onclick="goShop('All')">Shop the Collection</button></div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border)">
-      ${[{n:'300',l:'GSM Average'},{n:'100%',l:'Cotton'},{n:'8',l:'Core Pieces'},{n:'1',l:'Vision'}].map((s,i)=>`
-      <div style="padding:36px 40px;${i<3?'border-right:1px solid var(--border)':''}">
+      ${[
+        { n: "300", l: "GSM Average" },
+        { n: "100%", l: "Cotton" },
+        { n: "8", l: "Core Pieces" },
+        { n: "1", l: "Vision" },
+      ]
+        .map(
+          (s, i) => `
+      <div style="padding:36px 40px;${i < 3 ? "border-right:1px solid var(--border)" : ""}">
         <div style="font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--accent)">${s.n}</div>
         <div style="font-size:10px;color:var(--fg3);letter-spacing:1px;text-transform:uppercase;margin-top:2px;font-family:'DM Mono',monospace">${s.l}</div>
-      </div>`).join('')}
+      </div>`,
+        )
+        .join("")}
     </div>
     <div class="section">
       <div class="eyebrow">What we stand for</div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border)">
-        ${[{t:'Quality over everything',b:'Every piece is 250gsm minimum, mostly 300gsm+. We refuse to compromise on feel.'},{t:'Minimal by design',b:'No logos for logos sake. No hype drops. Clean pieces that earn their place in your wardrobe.'},{t:'Built in Nepal',b:'Born from the Himalayas and shaped by global street culture. Made for the mountains, the city, and everywhere in between.'}].map((v,i)=>`
-        <div style="padding:36px;${i<2?'border-right:1px solid var(--border)':''}">
+        ${[
+          {
+            t: "Quality over everything",
+            b: "Every piece is 250gsm minimum, mostly 300gsm+. We refuse to compromise on feel.",
+          },
+          {
+            t: "Minimal by design",
+            b: "No logos for logos sake. No hype drops. Clean pieces that earn their place in your wardrobe.",
+          },
+          {
+            t: "Built in Nepal",
+            b: "Born from the culture and shaped global street culture. Made for the culture and street and everything in between.",
+          },
+        ]
+          .map(
+            (v, i) => `
+        <div style="padding:36px;${i < 2 ? "border-right:1px solid var(--border)" : ""}">
           <h3 style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:10px;color:var(--fg)">${v.t}</h3>
           <p style="font-size:12px;color:var(--fg2);line-height:1.85;font-weight:300">${v.b}</p>
-        </div>`).join('')}
+        </div>`,
+          )
+          .join("")}
       </div>
     </div>
     ${rFooter()}
   </div>`;
-}
+      }
 
-function rFooter(){
-  return`<footer>
+      function rFooter() {
+        return `<footer>
     <div class="ft-grid">
       <div><div class="ft-logo">DRIFTED <span>THREADS</span></div><p class="ft-tag">Premium streetwear born in Nepal. Built for those who move on their own terms.</p></div>
       <div class="ft-col"><div class="ft-col-title">Shop</div><a onclick="goShop('All')">All Products</a><a onclick="goShop('Hoodies')">Hoodies</a><a onclick="goShop('T-Shirts')">T-Shirts</a><a onclick="goShop('Bottoms')">Bottoms</a></div>
-      <div class="ft-col"><div class="ft-col-title">Info</div><a onclick="go('about')">About Us</a><a>Shipping & Returns</a><a>Size Guide</a><a>Contact</a></div>
-      <div class="ft-col"><div class="ft-col-title">Follow</div><a href="https://www.instagram.com/drifted_threads_" target="_blank">Instagram</a><a>TikTok</a><a>Pinterest</a></div>
+      <div class="ft-col"><div class="ft-col-title">Info</div><a onclick="go('about')">About Us</a><a onclick="go('sizeguide')">Size Guide</a><a>Contact</a></div>
+      <div class="ft-col"><div class="ft-col-title">Follow</div><a href="https://www.instagram.com/drifted_threads_" target="_blank">Instagram</a><a>TikTok</a></div>
     </div>
     <div class="ft-bottom"><span class="ft-copy">© 2025 Drifted Threads. All rights reserved.</span><span class="ft-copy">Kathmandu, Nepal</span></div>
   </footer>`;
-}
+      }
 
-function render(){
-  const app=document.getElementById('app');
-  let html=rNav();
-  if(pg==='home')html+=rHome();
-  else if(pg==='shop')html+=rShop();
-  else if(pg==='product')html+=rProduct();
-  else if(pg==='cart')html+=rCart();
-  else if(pg==='about')html+=rAbout();
-  app.innerHTML=html+`<div class="toast" id="toast"></div>`;
-}
-render();
-</script>
-</body>
+      function render() {
+        const app = document.getElementById("app");
+        let html = rNav();
+        if (pg === "home") html += rHome();
+        else if (pg === "shop") html += rShop();
+        else if (pg === "product") html += rProduct();
+        else if (pg === "cart") html += rCart();
+        else if (pg === "about") html += rAbout();
+        else if (pg === "sizeguide") html += rSizeGuide();
+        app.innerHTML = html + `<div class="toast" id="toast"></div>`;
+      }
+
+      function rSizeGuide() {
+        const cats = ["T-Shirts", "Hoodies", "Bottoms"];
+        const charts = cats.map((c) => SC[c]).filter(Boolean);
+        return `<div class="page">
+    <div style="padding:80px 40px;border-bottom:1px solid var(--border)">
+      <div class="eyebrow">Reference</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,8vw,96px);line-height:.92;letter-spacing:3px;margin-bottom:16px;color:var(--fg)">Size Guide</h1>
+      <p style="max-width:480px;font-size:14px;color:var(--fg2);line-height:1.85;font-weight:300">All measurements are in centimeters. For the best fit, compare these numbers with a garment you already own. When in between sizes, size up for an oversized fit or down for a closer cut.</p>
+      <div class="shop-filters" style="margin-top:28px">
+        ${cats.map((c) => `<button class="fpill ${sgCat === c ? "active" : ""}" onclick="sgCat='${c}';render()">${c}</button>`).join("")}
+      </div>
+    </div>
+    ${cats
+      .filter((c) => sgCat === "All" || sgCat === c)
+      .map((c) => {
+        const chart = SC[c];
+        if (!chart) return "";
+        return `<div style="padding:48px 40px;border-bottom:1px solid var(--border)">
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;color:var(--fg);margin-bottom:24px">${c}</h2>
+        <div style="overflow-x:auto">
+          <table class="sch-table" style="min-width:480px">
+            <thead><tr><th>Size</th>${chart.cols.map((col) => `<th>${chart.lbl[col]}</th>`).join("")}</tr></thead>
+            <tbody>${chart.rows.map((r) => `<tr><td style="color:var(--accent);font-weight:500">${r.size}</td>${chart.cols.map((col) => `<td>${r[col]}</td>`).join("")}</tr>`).join("")}</tbody>
+          </table>
+        </div>
+      </div>`;
+      })
+      .join("")}
+    ${rFooter()}
+  </div>`;
+      }
+      render();
+    </script>
+  </body>
 </html>
